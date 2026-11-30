@@ -40,6 +40,7 @@ npm run backoffice     # lance le back-office sur http://localhost:5173
 ## Comment on travaille
 
 - **Branches** : `main` (production) ← `develop` (tests) ← `feat/*`, `fix/*`… → [`docs/BRANCHING.md`](docs/BRANCHING.md)
+- **Prototype en ligne (démo)** : [`docs/PROTOTYPE-DEPLOY.md`](docs/PROTOTYPE-DEPLOY.md)
 - **Environnements** : développement / test / production → [`docs/ENVIRONMENTS.md`](docs/ENVIRONMENTS.md)
 - **Décisions techniques** : [`docs/decisions/`](docs/decisions/)
 - **Quoi faire ensuite** : [`docs/backlog.md`](docs/backlog.md) et les fiches [`docs/specs/`](docs/specs/)

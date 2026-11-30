@@ -1,0 +1,8 @@
+# Déploiement du PROTOTYPE de démonstration (voir docs/PROTOTYPE-DEPLOY.md).
+# Sans effet si on utilise un autre hébergeur : les mêmes réglages se saisissent à la main.
+[build]
+  command = "node scripts/build-prototype.mjs"
+  publish = "dist-prototype"
+
+[build.environment]
+  HUSKY = "0"

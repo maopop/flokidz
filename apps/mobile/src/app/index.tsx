@@ -31,15 +31,18 @@ export default function EntryScreen() {
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: colors.surface }]}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Fermer"
-        onPress={goToHome}
-        hitSlop={8}
-        style={[styles.close, { backgroundColor: colors.line }]}
-      >
-        <Text style={[styles.closeIcon, { color: colors.ink }]}>✕</Text>
-      </Pressable>
+      {/* Bouton dans le flux (pas en position absolue) : il reste sous l'heure et la batterie. */}
+      <View style={styles.header}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Fermer"
+          onPress={goToHome}
+          hitSlop={8}
+          style={[styles.close, { backgroundColor: colors.line }]}
+        >
+          <Text style={[styles.closeIcon, { color: colors.ink }]}>✕</Text>
+        </Pressable>
+      </View>
 
       <View style={styles.posterArea}>
         <EntryPoster
@@ -58,11 +61,8 @@ export default function EntryScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, paddingHorizontal: 18, paddingBottom: 20 },
+  header: { alignItems: 'flex-end', paddingTop: 12, marginRight: -6 },
   close: {
-    position: 'absolute',
-    top: 12,
-    right: 12,
-    zIndex: 2,
     width: 34,
     height: 34,
     borderRadius: 17,
@@ -74,7 +74,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 40,
     paddingBottom: 18,
   },
 });

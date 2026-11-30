@@ -1,0 +1,35 @@
+name: Bug
+description: Quelque chose ne marche pas comme prévu
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: textarea
+    id: observe
+    attributes:
+      label: Ce qui se passe
+    validations: { required: true }
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce qui devrait se passer
+    validations: { required: true }
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Pour reproduire
+      value: |
+        1.
+        2.
+        3.
+    validations: { required: true }
+  - type: dropdown
+    id: ou
+    attributes:
+      label: Où ?
+      options: ['App iPhone', 'App Android', 'Web app', 'Back-office', 'Base de données / serveur']
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version / environnement
+      description: 'Ex : build 0.1.0 (12), preview, iPhone 14 iOS 19'

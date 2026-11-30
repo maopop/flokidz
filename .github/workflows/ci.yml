@@ -1,0 +1,87 @@
+name: CI
+
+# Se lance à chaque Pull Request vers develop/main, et à chaque fusion dans ces branches.
+# Le job « check » est celui à rendre OBLIGATOIRE dans la protection de branche (voir docs/BRANCHING.md).
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  HUSKY: '0' # pas de hooks git dans la CI
+  CI: '1'
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/mobile/package-lock.json
+            apps/backoffice/package-lock.json
+
+      - name: Installer les dépendances
+        run: |
+          npm ci
+          npm --prefix apps/mobile ci
+          npm --prefix apps/backoffice ci
+
+      - name: Formatage (Prettier)
+        run: npm run format:check
+
+      - name: Lint (ESLint mobile, oxlint back-office)
+        run: npm run lint
+
+      - name: Typage (TypeScript strict)
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm run test
+
+      - name: Build du back-office
+        run: npm run build
+
+      - name: L'app mobile se compile (bundles iOS + Android)
+        working-directory: apps/mobile
+        run: npx expo export --platform ios --platform android
+
+  commits:
+    name: commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - name: Messages de commit au format Conventional Commits
+        run: >
+          npx commitlint
+          --from ${{ github.event.pull_request.base.sha }}
+          --to ${{ github.event.pull_request.head.sha }}

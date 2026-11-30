@@ -1,0 +1,46 @@
+# Mises à jour automatiques des dépendances : une PR groupée par semaine, vers `develop`.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule: { interval: weekly }
+    groups:
+      outils:
+        patterns: ['*']
+    commit-message: { prefix: 'chore(deps)' }
+
+  - package-ecosystem: npm
+    directory: /apps/backoffice
+    target-branch: develop
+    schedule: { interval: weekly }
+    groups:
+      backoffice:
+        patterns: ['*']
+    commit-message: { prefix: 'chore(deps)' }
+
+  - package-ecosystem: npm
+    directory: /apps/mobile
+    target-branch: develop
+    schedule: { interval: weekly }
+    # Les versions d'Expo / React / React Native sont liées entre elles (SDK Expo).
+    # On les met à jour À LA MAIN : `npx expo install expo@latest --fix` (voir docs/SETUP.md).
+    ignore:
+      - dependency-name: 'expo*'
+      - dependency-name: '@expo/*'
+      - dependency-name: 'react'
+      - dependency-name: 'react-dom'
+      - dependency-name: 'react-native*'
+      - dependency-name: '@react-native/*'
+      - dependency-name: 'jest-expo'
+      - dependency-name: '@types/react'
+    groups:
+      mobile:
+        patterns: ['*']
+    commit-message: { prefix: 'chore(deps)' }
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule: { interval: weekly }
+    commit-message: { prefix: 'chore(ci)' }

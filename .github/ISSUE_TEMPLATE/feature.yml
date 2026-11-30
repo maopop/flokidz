@@ -1,0 +1,31 @@
+name: Fonctionnalité
+description: Une nouvelle fonctionnalité ou une amélioration
+title: '[Fonctionnalité] '
+labels: ['feature']
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin
+      description: Qui a besoin de quoi, et pourquoi ? (parent, gérant, enfant, staff…)
+    validations: { required: true }
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: 'Une case = un comportement vérifiable. Ex : « un parent ne peut pas réserver quand le parc est plein (60). »'
+      value: |
+        - [ ]
+        - [ ]
+    validations: { required: true }
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase de la feuille de route
+      options: ['0 — Fondations', '1 — MVP', '2 — Pilote', '3 — Lancement', '4 — Après']
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / maquettes
+      description: Lien vers l'écran du prototype (docs/prototype), règles de prix, cas limites.

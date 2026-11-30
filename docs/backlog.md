@@ -27,6 +27,8 @@ Première tranche verticale (un parent peut venir jouer avec son téléphone) :
 | 3     | `feat/booking-slots`       | [`03-booking-slots`](specs/03-booking-slots.md)             | ⬜     |
 | 4     | `feat/card-qr-checkin`     | [`04-card-qr-checkin`](specs/04-card-qr-checkin.md)         | ⬜     |
 
+En parallèle, l'**habillage** : [`05-design-prototype-port`](specs/05-design-prototype-port.md) reprend le design du prototype écran par écran (5a fondations ✅ · 5b écran d'entrée ✅ · 5c navigation + accueil · 5d thèmes saisonniers · 5e vraies photos · 5f espace gérant).
+
 Ensuite (fiches à écrire quand on y arrive) : profils enfants · offres et cartes (10 entrées, abonnement, pass famille) · paiement par carte · prélèvement mensuel + contrat signé · back-office : tableau de bord, créneaux, clients · notifications · suivi Sentry · goûters et heures supplémentaires · événements et affiche d'accueil · achats (module gérant).
 
 ## Phase 2 — Pilote (semaines 25–35)

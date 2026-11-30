@@ -16,6 +16,8 @@ export const lightColors = {
   forest: '#2F5D4B',
   yellow: '#EBC043',
   danger: '#DC1C47',
+  /** Texte posé sur un fond de marque (corail, vert) : blanc dans les deux modes. */
+  onAccent: '#FFFFFF',
 } as const;
 
 export const darkColors = {
@@ -32,6 +34,7 @@ export const darkColors = {
   forest: '#8DB880',
   yellow: '#EBC043',
   danger: '#DC1C47',
+  onAccent: '#FFFFFF',
 } as const;
 
 export type ColorName = keyof typeof lightColors;

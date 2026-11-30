@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react-native';
 
-import HomeScreen from '@/app/index';
+import HomeScreen from '@/app/home';
 
 describe('HomeScreen', () => {
   it("affiche le nom de l'app et la version de test", async () => {

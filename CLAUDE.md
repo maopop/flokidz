@@ -45,7 +45,8 @@ Dans `apps/mobile`, ajouter une dépendance avec `npx expo install <paquet>` (ve
 - Règles métier = fonctions pures dans `src/domain/` (faciles à tester), séparées de l'interface.
 - Test pour tout calcul de prix, de capacité ou de droit d'accès — avec des cas chiffrés.
 - Écrans mobiles dans `apps/mobile/src/app/` (une route par fichier) ; **rien d'autre** dans ce dossier (pas de tests ni de composants). Composants dans `src/components/`, tests dans `__tests__/` ou à côté du code hors `src/app/`.
-- Couleurs via `src/theme/` (palette de marque), jamais de valeur hexadécimale dans un écran.
+- Couleurs via `src/theme/` (palette de marque), jamais de valeur hexadécimale dans un écran. Polices via `fonts` (`src/theme/typography.ts`).
+- `src/data/` = **données de démo temporaires** (en attendant la base de données) : à remplacer, jamais à enrichir pour de la vraie logique.
 
 ## Règles métier de départ (valeurs de DÉMO du prototype, à confirmer avec le gérant)
 

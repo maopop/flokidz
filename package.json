@@ -1,0 +1,32 @@
+{
+  "name": "flokiz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Flokiz — application de gestion et de réservation pour centres de jeux d'enfants",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "npm install && npm --prefix apps/mobile install && npm --prefix apps/backoffice install",
+    "mobile": "npm --prefix apps/mobile start",
+    "backoffice": "npm --prefix apps/backoffice run dev",
+    "lint": "npm --prefix apps/mobile run lint && npm --prefix apps/backoffice run lint",
+    "typecheck": "npm --prefix apps/mobile run typecheck && npm --prefix apps/backoffice run typecheck",
+    "test": "npm --prefix apps/mobile run test -- --ci && npm --prefix apps/backoffice run test",
+    "build": "npm --prefix apps/backoffice run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,cjs,mjs,json,md,yml,yaml,css,html}": "prettier --write"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1"
+  }
+}

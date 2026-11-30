@@ -12,6 +12,7 @@ Plan complet et calendrier : document « Feuille de route » (47 semaines à 15 
 - [ ] Créer les comptes : Expo (EAS), Apple Developer, Google Play Console, fournisseur SMS, Sentry
 - [ ] Valider l'identifiant d'app définitif (`ma.flokiz.app` ?) et le statut du compte développeur (personne / société)
 - [ ] Premier build de test sur ton téléphone (`eas build --profile development`)
+- [ ] Déployer le prototype de démonstration (`docs/PROTOTYPE-DEPLOY.md`)
 - [ ] Choisir l'hébergeur du back-office (previews par branche)
 - [ ] **Lancer la discussion avec la banque / le prestataire de prélèvement récurrent** (délais longs)
 - [ ] Confirmer avec le gérant les vraies valeurs : tarifs, remises, horaires, capacité, politique d'annulation
